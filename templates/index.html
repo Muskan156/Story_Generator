@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Creative Story Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Creative Story Generator</h1>
+        <p>Enter a topic to create a story</p>
+
+        <textarea id="topic" placeholder="Enter your story topic..."></textarea>
+        <button id="generateBtn">Generate Story</button>
+
+        <div id="result">
+            <h3>Your Story:</h3>
+            <p id="storyOutput"></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('generateBtn').addEventListener('click', async () => {
+            const topic = document.getElementById('topic').value;
+            const storyOutput = document.getElementById('storyOutput');
+            storyOutput.innerText = "Generating story... please wait";
+
+            const response = await fetch("/generate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ topic })
+            });
+
+            const data = await response.json();
+            storyOutput.innerText = data.story;
+        });
+    </script>
+</body>
+</html>
